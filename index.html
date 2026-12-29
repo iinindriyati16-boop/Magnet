@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnet (Kemagnetan &amp; Induksi Elektromagnetik) — IPA SMP Kelas IX (Fase D • Kurikulum Merdeka)</title>
+    <style>
+        /* =========================================================================
+           1. PALET WARNA FISIKA ELEKTROMAGNETIK MODERN
+              Biru Tua (#0f172a), Biru Safir/Indigo (#1e40af),
+              Merah Kutub Utara (#dc2626), Biru Kutub Selatan (#2563eb),
+              Aksen Emas/Amber (#d97706), Latar Bersih (#f8fafc)
+           ========================================================================= */
+        :root {
+            --navy-950: #020617;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+
+            --indigo-900: #1e3a8a;
+            --indigo-800: #1e40af;
+            --indigo-600: #2563eb;
+            --indigo-100: #dbeafe;
+            --indigo-50: #eff6ff;
+
+            --north-700: #b91c1c;
+            --north-600: #dc2626;
+            --north-100: #fee2e2;
+            --north-50: #fef2f2;
+
+            --south-700: #1d4ed8;
+            --south-600: #2563eb;
+            --south-100: #dbeafe;
+            --south-50: #eff6ff;
+
+            --amber-900: #78350f;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-200: #fde68a;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+
+            --white: #ffffff;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.16);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--slate-50);
+            background-image:
+                radial-gradient(circle at 8% 4%, rgba(30, 64, 175, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 92% 96%, rgba(220, 38, 38, 0.06) 0%, transparent 45%);
+            color: var(--navy-900);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+        /* =========================================================================
+           2. HEADER & NAVIGASI 4 TAB
+           ========================================================================= */
+        header {
+            background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--indigo-800) 80%, var(--north-700) 100%);
+            color: var(--white);
+            padding: 1.15rem 1rem 0.9rem;
+            box-shadow: 0 4px 22px rgba(2, 6, 23, 0.36);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 0.95rem; }
+
+        .brand-icon {
+            width: 58px; height: 58px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(253, 230, 138, 0.78);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.34);
+            border: 1px solid rgba(253, 230, 138, 0.78);
+            color: #fef3c7;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.72rem;
+            border-radius: 999px;
+            margin-bottom: 0.28rem;
+        }
+
+        .header-title { font-size: 1.32rem; font-weight: 800; line-height: 1.25; color: var(--white); }
+        .header-subtitle { font-size: 0.84rem; color: var(--indigo-100); margin-top: 0.12rem; }
+
+        .teacher-box {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            margin-top: 0.4rem;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(191, 219, 254, 0.55);
+            padding: 0.22rem 0.78rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--indigo-50);
+        }
+        .teacher-box strong { color: #fde68a; font-weight: 800; }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.48);
+            padding: 0.62rem 1.15rem;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            transition: all 0.2s;
+        }
+        .btn-print:hover { background: var(--amber-600); border-color: var(--amber-600); color: var(--white); }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.48rem;
+            background: rgba(2, 6, 23, 0.52);
+            padding: 0.38rem;
+            border-radius: 14px;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--indigo-100);
+            padding: 0.66rem 0.65rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+            text-align: center;
+        }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--navy-900);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+        }
+
+        /* =========================================================================
+           3. KOMPONEN UMUM, ACCORDION, PANEL & TABEL
+           ========================================================================= */
+        main { flex: 1; padding: 1.65rem 1rem 3rem; }
+        .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.55rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem; border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+        .pill-indigo { background: var(--indigo-100); color: var(--indigo-800); border: 1px solid #bfdbfe; }
+        .pill-north { background: var(--north-100); color: var(--north-700); border: 1px solid #fecaca; }
+        .pill-amber { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); }
+
+        h2 { font-size: 1.32rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.4rem; }
+        h3 { font-size: 1.02rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.3rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+
+        .info-panel-indigo {
+            background: var(--indigo-50);
+            border: 1.5px solid #bfdbfe;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--navy-900);
+        }
+        .info-panel-north {
+            background: var(--north-50);
+            border: 1.5px solid #fecaca;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--north-700);
+        }
+        .info-panel-amber {
+            background: var(--amber-50);
+            border: 1.5px solid var(--amber-200);
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--amber-900);
+        }
+        .info-panel-dark {
+            background: var(--navy-900); color: #f8fafc;
+            border-radius: 13px; padding: 1.05rem 1.2rem;
+            border-left: 4px solid var(--amber-500);
+        }
+        .info-panel-dark .panel-head { font-size: 0.92rem; font-weight: 800; color: #fde68a; margin-bottom: 0.45rem; }
+
+        .info-panel-indigo ul, .info-panel-north ul, .info-panel-amber ul { padding-left: 1.15rem; margin-top: 0.3rem; }
+        .info-panel-indigo li, .info-panel-north li, .info-panel-amber li { margin-bottom: 0.32rem; }
+
+        .formula-banner {
+            background: linear-gradient(90deg, var(--navy-900), var(--indigo-800));
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 0.95rem 1.25rem;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            border: 1.5px solid #93c5fd;
+            font-family: var(--font-mono);
+        }
+        .formula-banner span.sub-f {
+            display: block; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; color: #fde68a; margin-top: 0.25rem;
+        }
+
+        /* Accordion */
+        .accordion-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+        .acc-item {
+            border: 1.5px solid var(--slate-300); border-radius: 15px;
+            background: var(--slate-50); overflow: hidden; transition: all 0.2s ease;
+        }
+        .acc-item.open { border-color: var(--indigo-800); background: var(--white); box-shadow: 0 6px 18px rgba(30, 64, 175, 0.1); }
+        .acc-header {
+            width: 100%; background: transparent; border: none;
+            padding: 1.02rem 1.25rem; display: flex; justify-content: space-between;
+            align-items: center; gap: 1rem; cursor: pointer; text-align: left;
+        }
+        .acc-header:hover { background: var(--indigo-50); }
+        .acc-title-wrap { display: flex; align-items: center; gap: 0.85rem; }
+        .acc-svg-box {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--navy-950), var(--indigo-800), var(--north-600));
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .acc-tag {
+            background: var(--amber-50); border: 1px solid var(--amber-200);
+            color: var(--amber-900); font-weight: 800; font-size: 0.74rem;
+            padding: 0.22rem 0.7rem; border-radius: 8px; white-space: nowrap;
+        }
+        .acc-body { display: none; padding: 1.2rem 1.3rem 1.35rem; border-top: 1px solid var(--slate-200); background: var(--white); }
+        .acc-item.open .acc-body { display: block; animation: fadeIn 0.25s ease; }
+
+        /* Tabel */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--slate-300); margin-top: 0.5rem; }
+        table.sci-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--white); }
+        table.sci-table th { background: var(--navy-900); color: var(--white); text-align: left; padding: 0.68rem 0.85rem; font-weight: 800; }
+        table.sci-table td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+        table.sci-table tr:nth-child(even) td { background: var(--slate-50); }
+
+        .tab-nav-footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; margin-top: 1.45rem; padding-top: 1.1rem; border-top: 1.5px dashed var(--slate-300);
+        }
+        .btn-nav-step {
+            background: var(--indigo-50); color: var(--indigo-800);
+            border: 1.5px solid #bfdbfe; padding: 0.65rem 1.15rem;
+            border-radius: 11px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.18s;
+        }
+        .btn-nav-step:hover { background: var(--indigo-800); color: var(--white); }
+        .btn-nav-step.next {
+            background: linear-gradient(90deg, var(--navy-900), var(--indigo-800));
+            color: var(--white); border: none; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+        }
+
+        /* =========================================================================
+           4. TAB 2: LAB VIRTUAL (INTERAKSI KUTUB, TRAFO & KLASIFIKASI 8 KASUS)
+           ========================================================================= */
+        .lab-panel {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #fef2f2 100%);
+            border: 2px solid #bfdbfe;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            background: var(--slate-200);
+            padding: 0.3rem;
+            border-radius: 11px;
+            margin: 0.75rem 0 0.2rem;
+        }
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--slate-700);
+            padding: 0.48rem 1rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-btn.active {
+            background: var(--navy-900);
+            color: #fde68a;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 1.25rem;
+            align-items: stretch;
+            margin-top: 1rem;
+        }
+
+        .lab-stage {
+            background: var(--navy-900);
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1.5px solid var(--indigo-600);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lab-controls {
+            background: var(--white);
+            border: 1.5px solid var(--slate-300);
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .ctrl-group label {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.83rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.25rem;
+        }
+        .ctrl-group input[type="range"] { width: 100%; accent-color: var(--indigo-800); cursor: pointer; }
+
+        .pole-btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
+        .pole-btn {
+            border: 1.5px solid var(--slate-300); background: var(--slate-50);
+            padding: 0.46rem 0.65rem; border-radius: 9px; font-weight: 800; font-size: 0.8rem;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .pole-btn.active-n { background: var(--north-600); border-color: var(--north-700); color: #fff; }
+        .pole-btn.active-s { background: var(--south-600); border-color: var(--south-700); color: #fff; }
+
+        .readout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+        .readout-card {
+            background: var(--slate-50); border: 1px solid var(--slate-200);
+            border-radius: 10px; padding: 0.52rem 0.72rem;
+        }
+        .readout-lbl { font-size: 0.7rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+        .readout-val { font-size: 0.94rem; font-weight: 900; color: var(--indigo-800); font-family: var(--font-mono); }
+
+        .output-box {
+            background: var(--indigo-50); border: 1.5px solid #bfdbfe;
+            border-radius: 12px; padding: 0.85rem 1rem;
+        }
+        .output-box.attract { background: var(--success-bg); border-color: var(--success-border); }
+        .output-box.repel { background: var(--north-50); border-color: #fecaca; }
+        .rate-display { font-size: 1.4rem; font-weight: 900; color: var(--navy-900); font-family: var(--font-mono); line-height: 1.2; }
+
+        /* Simulator 2: Tantangan Klasifikasi 8 Kasus */
+        .challenge-header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; background: var(--white); border: 1.5px solid var(--amber-200);
+            border-radius: 12px; padding: 0.85rem 1.1rem; margin: 0.9rem 0 1rem;
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; }
+        .case-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 14px; padding: 1rem 1.1rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+        }
+        .case-card.ok { border-color: var(--success); background: var(--success-bg); }
+        .case-card.bad { border-color: var(--danger); background: var(--danger-bg); }
+
+        .cls-btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem; }
+        .cls-btn {
+            background: var(--slate-50); border: 1.5px solid var(--slate-300);
+            color: var(--navy-900); padding: 0.42rem 0.35rem; border-radius: 8px;
+            font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-align: center;
+        }
+        .cls-btn:hover:not(:disabled) { background: var(--indigo-50); border-color: var(--indigo-800); }
+        .cls-btn.picked-ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .cls-btn.picked-bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        /* =========================================================================
+           5. TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS)
+           ========================================================================= */
+        .ex-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 16px; padding: 1.35rem; margin-bottom: 1.2rem;
+        }
+        .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+        .ex-num { background: var(--navy-900); color: #fde68a; font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 8px; }
+        .ex-topic { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 8px; }
+        .ex-q-text { font-size: 0.94rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.9rem; white-space: pre-line; }
+
+        .btn-sol {
+            background: var(--indigo-800); color: var(--white); border: none;
+            padding: 0.54rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-sol:hover { background: var(--amber-600); }
+
+        .ex-sol-box {
+            display: none; margin-top: 0.95rem;
+            background: var(--indigo-50); border-left: 4px solid var(--indigo-800);
+            border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; font-size: 0.87rem;
+        }
+        .ex-sol-box.open { display: block; animation: fadeIn 0.28s ease; }
+        .sol-step { padding-bottom: 0.52rem; margin-bottom: 0.52rem; border-bottom: 1px solid #bfdbfe; white-space: pre-line; }
+        .sol-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .sol-lbl { font-weight: 800; color: var(--indigo-800); margin-right: 0.35rem; }
+        .final-ans-pill {
+            display: inline-block; background: var(--white); border: 1.5px solid var(--indigo-800);
+            color: var(--navy-900); padding: 0.3rem 0.75rem; border-radius: 8px; font-weight: 800; margin-top: 0.25rem;
+        }
+
+        /* =========================================================================
+           6. TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR)
+           ========================================================================= */
+        .student-bar {
+            display: grid; grid-template-columns: 1.4fr 1fr 0.75fr auto;
+            gap: 0.85rem; align-items: end;
+            background: var(--indigo-50); border: 1px solid #bfdbfe;
+            padding: 1rem; border-radius: 14px; margin-bottom: 1rem;
+        }
+        .field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--indigo-800); margin-bottom: 0.3rem; }
+        .field-group input, .field-group select {
+            width: 100%; padding: 0.55rem 0.82rem; border-radius: 9px;
+            border: 1px solid #bfdbfe; font-size: 0.9rem; background: var(--white); color: var(--navy-900);
+        }
+        .progress-badge {
+            background: var(--white); border: 1.5px solid var(--indigo-800);
+            padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+            color: var(--indigo-800); text-align: center; white-space: nowrap;
+        }
+
+        .q-jump-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem;
+            margin-bottom: 1.2rem; padding: 0.8rem; background: var(--slate-100);
+            border-radius: 12px; border: 1px solid var(--slate-200); align-items: center;
+        }
+        .q-dots-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+        .q-dot {
+            width: 34px; height: 32px; border-radius: 8px;
+            border: 1.5px solid var(--slate-300); background: var(--white);
+            color: var(--slate-700); font-weight: 800; font-size: 0.78rem; cursor: pointer;
+        }
+        .q-dot.answered { background: var(--indigo-100); border-color: var(--indigo-800); color: var(--indigo-800); }
+        .q-dot.ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .q-dot.bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        .btn-shuffle {
+            background: var(--amber-50); border: 1.5px solid var(--amber-200);
+            color: var(--amber-900); padding: 0.45rem 0.85rem; border-radius: 9px;
+            font-size: 0.78rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-shuffle:hover { background: var(--amber-600); color: var(--white); }
+
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 16px; padding: 1.3rem; margin-bottom: 1.1rem; scroll-margin-top: 150px;
+        }
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+        .quiz-num-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.85rem; color: var(--indigo-800); }
+        .quiz-num-label span {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: var(--indigo-50); border: 1px solid #bfdbfe;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .quiz-q { font-weight: 700; font-size: 0.93rem; color: var(--navy-900); margin-bottom: 0.8rem; white-space: pre-line; }
+        .quiz-svg-wrap { background: var(--navy-900); border-radius: 12px; padding: 0.65rem; margin-bottom: 0.85rem; text-align: center; }
+
+        .opts-col { display: flex; flex-direction: column; gap: 0.5rem; }
+        .opt-btn {
+            width: 100%; text-align: left; background: var(--slate-50);
+            border: 1.5px solid var(--slate-300); border-radius: 11px;
+            padding: 0.66rem 0.92rem; font-size: 0.87rem; color: var(--slate-700);
+            cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: var(--indigo-50); border-color: var(--indigo-800); }
+        .opt-btn.selected { background: var(--indigo-50); border-color: var(--indigo-800); color: var(--navy-900); font-weight: 700; }
+        .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #064e3b; font-weight: 700; }
+        .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; font-weight: 700; }
+
+        .opt-left { display: flex; align-items: center; gap: 0.6rem; }
+        .opt-letter {
+            width: 26px; height: 26px; border-radius: 7px;
+            background: var(--white); border: 1px solid #94a3b8;
+            font-size: 0.78rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .opt-btn.selected .opt-letter { background: var(--indigo-800); color: #fde68a; border-color: var(--indigo-800); }
+        .opt-btn.correct .opt-letter { background: var(--success); color: var(--white); border-color: var(--success); }
+        .opt-btn.wrong .opt-letter { background: var(--danger); color: var(--white); border-color: var(--danger); }
+
+        .quiz-exp {
+            margin-top: 0.85rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.84rem;
+            background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-900);
+        }
+        .quiz-exp.is-ok { background: var(--success-bg); border-color: var(--success-border); color: #064e3b; }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 54%, var(--indigo-800) 100%);
+            color: var(--white); border-radius: 18px; padding: 1.7rem; margin-bottom: 1.4rem; box-shadow: var(--shadow-md);
+        }
+        .result-banner.show { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; animation: fadeIn 0.35s ease; }
+        .score-card { background: var(--white); color: var(--indigo-800); padding: 1rem 1.75rem; border-radius: 16px; text-align: center; }
+        .score-card .big-score { font-size: 2.7rem; font-weight: 900; line-height: 1.1; display: block; font-family: var(--font-mono); }
+
+        .quiz-footer-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+        .btn-submit-eval {
+            background: linear-gradient(90deg, var(--navy-900), var(--indigo-800));
+            color: var(--white); border: none; padding: 0.85rem 1.45rem;
+            border-radius: 12px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-reset-eval {
+            background: var(--slate-200); color: var(--navy-900); border: none;
+            padding: 0.85rem 1.2rem; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+        }
+
+        footer {
+            background: var(--white); border-top: 1px solid var(--slate-200);
+            padding: 1.2rem 1rem; text-align: center; font-size: 0.82rem; color: var(--slate-500);
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .lab-grid, .case-grid { grid-template-columns: 1fr; }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-print, .quiz-footer-btns, .lab-panel, .q-jump-bar, .tab-nav-footer, footer { display: none !important; }
+            .tab-panel, .acc-body, .ex-sol-box { display: block !important; }
+            body { background: #ffffff !important; }
+            .card, .quiz-card, .ex-card, .acc-item { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">
+                        <!-- Ikon SVG Magnet Tapal Kuda (U merah / S biru) -->
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 4v7a6 6 0 0 0 12 0V4" stroke="#e2e8f0"></path>
+                            <line x1="6" y1="4" x2="6" y2="9" stroke="#ef4444"></line>
+                            <line x1="18" y1="4" x2="18" y2="9" stroke="#3b82f6"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="header-badge">Kelas IX &bull; Fase D &bull; Kurikulum Merdeka</span>
+                        <h1 class="header-title">Magnet (Kemagnetan &amp; Induksi Elektromagnetik) &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</h1>
+                        <p class="header-subtitle">Sifat Magnet, Elektromagnet &amp; Gaya Lorentz, Transformator, Kemagnetan Bumi, Lab Virtual &amp; Evaluasi 15 Butir</p>
+                        <div class="teacher-box">
+                            <span>Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">🧲 1. Materi &amp; Konsep Inti</button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">🔬 2. Lab Virtual Kemagnetan</button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">💡 3. Contoh Soal &amp; Pembahasan (5)</button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">🏆 4. Latihan Soal Evaluasi (15)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TAB 1: MATERI & KONSEP INTI -->
+        <section id="panel-1" class="tab-panel active">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                        <span class="pill pill-indigo">Peta Konsep Kemagnetan &amp; Elektromagnetik &bull; Kelas IX</span>
+                        <h2>Lima Konsep Inti Kemagnetan</h2>
+                        <p style="font-size:0.9rem; color:var(--slate-500);">Klik setiap kartu accordion untuk membuka atau menutup penjelasan, rumus, diagram SVG murni, dan tabel perbandingan.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-acc" onclick="toggleAllAcc()">Buka Semua Kartu Materi</button>
+                </div>
+
+                <div class="accordion-list" id="accordion-container"></div>
+
+                <div class="tab-nav-footer">
+                    <span style="font-size:0.82rem; color:var(--slate-500);">Lanjutkan ke Lab Virtual untuk mencoba simulasi Interaksi Kutub &amp; Transformator!</span>
+                    <button class="btn-nav-step next" onclick="switchTab(2)">Lanjut &rarr; Lab Virtual Kemagnetan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LAB VIRTUAL KEMAGNETAN -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULATOR 1: INTERAKSI KUTUB & LABORATORIUM TRANSFORMATOR -->
+            <div class="lab-panel">
+                <span class="pill pill-indigo">Simulator 1 &bull; Eksplorasi Kemagnetan &amp; Trafo</span>
+                <h2>Laboratorium Virtual: Interaksi Kutub Magnet &amp; Transformator</h2>
+                <div class="mode-switch">
+                    <button class="mode-btn active" id="mode-btn-a" onclick="switchLabMode('A')">Mode A: Interaksi Kutub Magnet</button>
+                    <button class="mode-btn" id="mode-btn-b" onclick="switchLabMode('B')">Mode B: Laboratorium Transformator</button>
+                </div>
+
+                <!-- MODE A: INTERAKSI KUTUB MAGNET -->
+                <div id="lab-mode-a" class="lab-grid">
+                    <div class="lab-stage">
+                        <svg id="pole-svg" viewBox="0 0 460 220" width="100%" height="215"></svg>
+                    </div>
+                    <div class="lab-controls">
+                        <div class="ctrl-group">
+                            <label><span>Kutub Menghadap Magnet Kiri:</span></label>
+                            <div class="pole-btn-row">
+                                <button class="pole-btn active-n" id="btn-left-u" onclick="setPole('left','U')">Kutub Utara (U)</button>
+                                <button class="pole-btn" id="btn-left-s" onclick="setPole('left','S')">Kutub Selatan (S)</button>
+                            </div>
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Kutub Menghadap Magnet Kanan:</span></label>
+                            <div class="pole-btn-row">
+                                <button class="pole-btn" id="btn-right-u" onclick="setPole('right','U')">Kutub Utara (U)</button>
+                                <button class="pole-btn active-s" id="btn-right-s" onclick="setPole('right','S')">Kutub Selatan (S)</button>
+                            </div>
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Jarak Antar Magnet</span><span class="mono" id="lbl-dist">4 cm</span></label>
+                            <input type="range" id="rng-dist" min="1" max="10" step="1" value="4" oninput="updatePoleLab()">
+                        </div>
+                        <div class="output-box attract" id="pole-status-box">
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Status Interaksi &amp; Kekuatan Gaya</span>
+                            <div class="rate-display" id="pole-status-txt">Tarik-Menarik</div>
+                            <p style="font-size:0.82rem; font-weight:700; color:var(--navy-900); margin-top:0.25rem;" id="pole-strength-txt">Kekuatan Gaya: Sedang (jarak 4 cm)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODE B: LABORATORIUM TRANSFORMATOR -->
+                <div id="lab-mode-b" class="lab-grid" style="display:none;">
+                    <div class="lab-stage">
+                        <svg id="trafo-svg" viewBox="0 0 460 245" width="100%" height="238"></svg>
+                    </div>
+                    <div class="lab-controls">
+                        <div class="ctrl-group">
+                            <label><span>Lilitan Primer (Np)</span><span class="mono" id="lbl-np">400 lilitan</span></label>
+                            <input type="range" id="rng-np" min="100" max="1000" step="50" value="400" oninput="updateTrafoLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Lilitan Sekunder (Ns)</span><span class="mono" id="lbl-ns">200 lilitan</span></label>
+                            <input type="range" id="rng-ns" min="100" max="1000" step="50" value="200" oninput="updateTrafoLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Tegangan Primer (Vp)</span><span class="mono" id="lbl-vp">220 V</span></label>
+                            <input type="range" id="rng-vp" min="10" max="240" step="10" value="220" oninput="updateTrafoLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Arus Sekunder (Is)</span><span class="mono" id="lbl-is">2,0 A</span></label>
+                            <input type="range" id="rng-is" min="0.5" max="5" step="0.5" value="2" oninput="updateTrafoLab()">
+                        </div>
+                        <div class="readout-grid">
+                            <div class="readout-card"><div class="readout-lbl">Tipe Trafo</div><div class="readout-val" id="ro-ttype" style="font-size:0.86rem;">Step-Down</div></div>
+                            <div class="readout-card"><div class="readout-lbl">Daya Ideal (P)</div><div class="readout-val" id="ro-tp">220,0 W</div></div>
+                            <div class="readout-card"><div class="readout-lbl">Tegangan Sekunder (Vs)</div><div class="readout-val" id="ro-vs">110,0 V</div></div>
+                            <div class="readout-card"><div class="readout-lbl">Arus Primer (Ip)</div><div class="readout-val" id="ro-ip">1,00 A</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATOR 2: TANTANGAN KLASIFIKASI 8 KASUS NYATA -->
+            <div class="lab-panel" style="background:linear-gradient(135deg,#fffbeb 0%,#ffffff 55%,#eff6ff 100%); border-color:var(--amber-200);">
+                <span class="pill pill-amber">Simulator 2 &bull; Mini-Kuis 8 Kasus Kontekstual</span>
+                <h2>Tantangan Klasifikasi 8 Kasus Nyata Kemagnetan</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500);">Pilih kategori yang paling tepat untuk setiap benda, alat, atau peristiwa kemagnetan berikut.</p>
+
+                <div class="challenge-header">
+                    <div style="font-size:0.88rem; font-weight:800; color:var(--navy-900);">
+                        Skor Anda: <span class="mono" style="font-size:1.05rem; color:var(--indigo-800);" id="cls-score-lbl">0 / 8 benar</span>
+                        <span style="font-weight:600; color:var(--slate-500); margin-left:0.5rem;" id="cls-done-lbl">(Terjawab: 0 dari 8)</span>
+                    </div>
+                    <button class="btn-reset-eval" style="padding:0.42rem 0.9rem; font-size:0.8rem;" onclick="resetClsGame()">🔄 Ulangi Tantangan</button>
+                </div>
+
+                <div class="case-grid" id="cls-game-grid"></div>
+            </div>
+
+            <div class="tab-nav-footer">
+                <button class="btn-nav-step" onclick="switchTab(1)">&larr; Kembali ke Tab 1: Materi</button>
+                <button class="btn-nav-step next" onclick="switchTab(3)">Lanjut &rarr; Contoh Soal &amp; Pembahasan (5)</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS) -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;">
+                    <div>
+                        <span class="pill pill-amber">Pembahasan Terstruktur Setara Ujian Kelas IX</span>
+                        <h2>Contoh Soal &amp; Pembahasan (5 Soal Uraian / HOTS)</h2>
+                        <p style="font-size:0.88rem; color:var(--slate-500);">Klik <strong>"Tampilkan Pembahasan"</strong> untuk membaca alur lengkap: <em>Diketahui, Ditanya, Konsep/Rumus, Langkah Penyelesaian, dan Kesimpulan Jawaban</em>.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-ex" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-container"></div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(2)">&larr; Kembali ke Tab 2: Lab Virtual</button>
+                    <button class="btn-nav-step next" onclick="switchTab(4)">Lanjut &rarr; Latihan Soal Evaluasi (15)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR) -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-indigo">Evaluasi Mandiri IPA Kelas IX &bull; 15 Butir Pilihan Ganda (A&ndash;D)</span>
+                <h2>Latihan Soal Evaluasi &mdash; Magnet (Kemagnetan &amp; Induksi Elektromagnetik)</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500); margin-bottom:1rem;">Lengkapi identitasmu, kerjakan seluruh 15 soal pilihan ganda (A&ndash;D), lalu tekan <strong>"Selesai &amp; Nilai"</strong>.</p>
+
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="siswa-nama">Nama Lengkap Siswa:</label>
+                        <input type="text" id="siswa-nama" placeholder="Ketik nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-kelas">Kelas:</label>
+                        <select id="siswa-kelas">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="IX-A">IX-A</option><option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option><option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option><option value="IX-F">IX-F</option>
+                            <option value="IX-G">IX-G</option><option value="IX-H">IX-H</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-absen">Nomor Absen:</label>
+                        <input type="text" id="siswa-absen" placeholder="Contoh: 12">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress-lbl" class="mono">0 / 15</span>
+                    </div>
+                </div>
+
+                <div class="q-jump-bar" id="q-jump-bar"></div>
+
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span style="display:inline-block; background:rgba(217,119,6,0.3); border:1px solid rgba(253,230,138,0.5); padding:0.14rem 0.68rem; border-radius:999px; font-size:0.72rem; font-weight:800; color:#fef3c7;">Rekap Evaluasi Magnet &bull; Ibu Iin Indriyati</span>
+                        <h2 style="color:#ffffff; margin-top:0.35rem;" id="result-predikat">Predikat: Sangat Baik</h2>
+                        <p style="font-size:0.9rem; color:#dbeafe;" id="result-student">Siswa: -</p>
+                        <p style="font-size:0.86rem; color:#fde68a; margin-top:0.3rem;" id="result-stats">Benar: 0 | Salah: 0 | Kosong: 0</p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">Nilai Akhir</span>
+                        <span class="big-score" id="result-score">0</span>
+                        <span style="font-size:0.75rem; font-weight:700; color:#475569;">Skala 0 &ndash; 100</span>
+                    </div>
+                </div>
+
+                <div id="quiz-list-container"></div>
+
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-eval" onclick="resetQuiz(false)">🔄 Reset Kuis</button>
+                    <button class="btn-submit-eval" id="btn-submit-eval" onclick="gradeQuiz()">🎯 Selesai &amp; Nilai</button>
+                </div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(3)">&larr; Kembali ke Tab 3: Contoh Soal</button>
+                    <button class="btn-nav-step next" onclick="switchTab(1)">🏠 Kembali ke Tab 1: Materi</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Magnet (Kemagnetan &amp; Induksi Elektromagnetik) &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</strong> &bull; Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. NAVIGASI TAB
+           ========================================================================= */
+        function switchTab(idx) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${idx}`).classList.add('active');
+            document.getElementById(`tab-btn-${idx}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================================
+           2. TAB 1 - 5 KARTU ACCORDION MATERI + ILUSTRASI SVG MURNI
+           ========================================================================= */
+        const accordionTopics = [
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><rect x="3" y="8" width="9" height="8" fill="#dc2626" stroke="#fecaca"/><rect x="12" y="8" width="9" height="8" fill="#2563eb" stroke="#bfdbfe"/></svg>`,
+                title: "1. Sifat Magnet & Garis Gaya Magnet",
+                subtitle: "Kutub Utara (U/N) & Selatan (S), sifat dipol saat dipotong, serta diagram SVG garis gaya magnet",
+                tag: "Dasar Magnet",
+                html: `
+                    <div class="grid-2">
+                        <div class="info-panel-indigo">
+                            <strong>Sifat Utama Magnet:</strong>
+                            <ul>
+                                <li>Memiliki dua kutub: <strong>Kutub Utara (U/N)</strong> dan <strong>Kutub Selatan (S)</strong>.</li>
+                                <li>Kutub <strong>tidak senama</strong> (U&ndash;S) saling <strong>tarik-menarik</strong>; kutub <strong>senama</strong> (U&ndash;U atau S&ndash;S) saling <strong>tolak-menolak</strong>.</li>
+                                <li>Bersifat <strong>dipol</strong>: jika sebuah magnet batang dipotong menjadi dua bagian, setiap potongan tetap memiliki kutub Utara dan Selatan.</li>
+                                <li>Gaya magnet terbesar berada di <strong>ujung-ujung kutub</strong> (garis gaya paling rapat).</li>
+                            </ul>
+                        </div>
+                        <div class="info-panel-dark">
+                            <div class="panel-head">Diagram SVG Garis Gaya Magnet (U &rarr; S)</div>
+                            <svg viewBox="0 0 320 135" width="100%" height="128">
+                                <!-- Garis Gaya Lengkung -->
+                                <path d="M90,55 C60,12 260,12 230,55" fill="none" stroke="#fde047" stroke-width="1.8"/>
+                                <path d="M90,60 C75,28 245,28 230,60" fill="none" stroke="#fde047" stroke-width="1.8"/>
+                                <path d="M90,80 C60,123 260,123 230,80" fill="none" stroke="#fde047" stroke-width="1.8"/>
+                                <path d="M90,75 C75,107 245,107 230,75" fill="none" stroke="#fde047" stroke-width="1.8"/>
+                                <!-- Panah arah U -> S -->
+                                <polygon points="164,19 156,15 156,23" fill="#fde047"/>
+                                <polygon points="164,116 156,112 156,120" fill="#fde047"/>
+                                <!-- Batang Magnet -->
+                                <rect x="88" y="54" width="72" height="28" rx="3" fill="#dc2626" stroke="#fecaca" stroke-width="1.5"/>
+                                <rect x="160" y="54" width="72" height="28" rx="3" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.5"/>
+                                <text x="124" y="72" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">U (N)</text>
+                                <text x="196" y="72" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">S</text>
+                                <text x="160" y="132" text-anchor="middle" fill="#cbd5e1" font-size="9">Arah di luar magnet: Utara &rarr; Selatan</text>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+                title: "2. Klasifikasi Benda Magnetik & Cara Membuat/Menghilangkan Magnet",
+                subtitle: "Tabel Feromagnetik/Paramagnetik/Diamagnetik, 3 cara membuat (SVG) & 3 cara menghilangkan magnet",
+                tag: "Klasifikasi & Buat",
+                html: `
+                    <div class="table-wrap" style="margin-bottom:0.9rem;">
+                        <table class="sci-table">
+                            <thead><tr><th>Jenis Benda</th><th>Sifat Terhadap Magnet</th><th>Contoh Bahan</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Feromagnetik</strong></td><td>Ditarik sangat kuat oleh magnet</td><td>Besi, baja, nikel, kobalt</td></tr>
+                                <tr><td><strong>Paramagnetik</strong></td><td>Ditarik sangat lemah oleh magnet</td><td>Aluminium, platina</td></tr>
+                                <tr><td><strong>Diamagnetik</strong></td><td>Ditolak sangat lemah oleh magnet</td><td>Tembaga, emas, seng, bismut</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-dark">
+                            <div class="panel-head">SVG 3 Cara Membuat Magnet</div>
+                            <svg viewBox="0 0 320 112" width="100%" height="106">
+                                <!-- Menggosok -->
+                                <rect x="10" y="65" width="82" height="14" rx="2" fill="#94a3b8"/>
+                                <rect x="34" y="34" width="28" height="26" fill="#dc2626"/><text x="48" y="51" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">U</text>
+                                <path d="M22,26 Q50,14 78,26" fill="none" stroke="#fde047" stroke-width="2"/>
+                                <text x="51" y="98" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="bold">1. Gosok Searah</text>
+                                <!-- Induksi -->
+                                <rect x="125" y="14" width="54" height="20" fill="#2563eb"/><text x="152" y="28" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Magnet</text>
+                                <rect x="142" y="42" width="20" height="36" fill="#94a3b8"/>
+                                <text x="152" y="98" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="bold">2. Induksi</text>
+                                <!-- Elektromagnet -->
+                                <rect x="225" y="40" width="76" height="16" rx="2" fill="#cbd5e1"/>
+                                <path d="M232,36 Q240,60 248,36 Q256,60 264,36 Q272,60 280,36 Q288,60 296,36" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="263" y="98" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="bold">3. Elektromagnet (DC)</text>
+                            </svg>
+                        </div>
+                        <div class="info-panel-north">
+                            <strong>3 Cara Menghilangkan Sifat Magnet:</strong>
+                            <ul>
+                                <li><strong>Dipanaskan</strong> hingga membara (susunan magnet elementer menjadi acak).</li>
+                                <li><strong>Dipukul-pukul atau dibanting</strong> berulang kali.</li>
+                                <li><strong>Dialiri arus bolak-balik (AC)</strong> di dalam kumparan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`,
+                title: "3. Gaya Lorentz & Elektromagnet",
+                subtitle: "Faktor penguat elektromagnet, rumus F = B × I × L & diagram SVG Kaidah Tangan Kanan",
+                tag: "Gaya Lorentz",
+                html: `
+                    <div class="formula-banner">
+                        F = B &times; I &times; L
+                        <span class="sub-f">F = Gaya Lorentz (Newton) &bull; B = Medan Magnet (Tesla) &bull; I = Kuat Arus (Ampere) &bull; L = Panjang Kawat (meter)</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-indigo">
+                            <strong>Faktor yang Memperkuat Elektromagnet:</strong>
+                            <ul>
+                                <li>Memperbesar <strong>kuat arus listrik (I)</strong>.</li>
+                                <li>Memperbanyak <strong>jumlah lilitan kawat (N)</strong>.</li>
+                                <li>Menyisipkan <strong>inti besi lunak</strong> di dalam kumparan.</li>
+                            </ul>
+                            <p style="margin-top:0.5rem;"><strong>Kaidah Tangan Kanan:</strong><br>
+                            • <strong>Ibu jari</strong> = arah arus listrik (I)<br>
+                            • <strong>4 jari</strong> = arah medan magnet (B)<br>
+                            • <strong>Telapak tangan</strong> = arah Gaya Lorentz (F)</p>
+                        </div>
+                        <div class="info-panel-dark">
+                            <div class="panel-head">Diagram SVG Kaidah Tangan Kanan (F, B, I)</div>
+                            <svg viewBox="0 0 280 130" width="100%" height="122">
+                                <!-- Sumbu I (Ibu Jari ke kanan) -->
+                                <line x1="120" y1="78" x2="215" y2="78" stroke="#fde047" stroke-width="4"/>
+                                <polygon points="222,78 210,72 210,84" fill="#fde047"/>
+                                <text x="228" y="82" fill="#fde047" font-size="11" font-weight="bold">I (Arus)</text>
+                                <!-- Sumbu B (4 Jari ke atas) -->
+                                <line x1="120" y1="78" x2="120" y2="22" stroke="#38bdf8" stroke-width="4"/>
+                                <polygon points="120,14 114,26 126,26" fill="#38bdf8"/>
+                                <text x="128" y="24" fill="#38bdf8" font-size="11" font-weight="bold">B (Medan Magnet)</text>
+                                <!-- Sumbu F (Telapak keluar miring) -->
+                                <line x1="120" y1="78" x2="64" y2="112" stroke="#ef4444" stroke-width="4"/>
+                                <polygon points="56,116 68,115 62,105" fill="#ef4444"/>
+                                <text x="14" y="122" fill="#fca5a5" font-size="11" font-weight="bold">F (Gaya Lorentz)</text>
+                                <circle cx="120" cy="78" r="6" fill="#fff"/>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="12" y1="5" x2="12" y2="19"/></svg>`,
+                title: "4. Induksi Elektromagnetik & Transformator (Trafo)",
+                subtitle: "GGL induksi Faraday, Step-Up vs Step-Down, rumus perbandingan, efisiensi & diagram SVG trafo",
+                tag: "Transformator",
+                html: `
+                    <div class="formula-banner">
+                        Vp / Vs = Np / Ns = Is / Ip &nbsp;&nbsp;|&nbsp;&nbsp; &eta; = (Ps / Pp) &times; 100% = ((Vs &times; Is) / (Vp &times; Ip)) &times; 100%
+                        <span class="sub-f">Step-Up: Ns &gt; Np, Vs &gt; Vp &bull; Step-Down: Ns &lt; Np, Vs &lt; Vp</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-amber">
+                            <strong>Faktor GGL Induksi (Michael Faraday):</strong>
+                            <ul>
+                                <li><strong>Kecepatan gerak</strong> magnet keluar-masuk kumparan.</li>
+                                <li><strong>Jumlah lilitan (N)</strong> pada kumparan.</li>
+                                <li><strong>Kekuatan medan magnet</strong> yang digunakan.</li>
+                            </ul>
+                        </div>
+                        <div class="info-panel-dark">
+                            <div class="panel-head">Diagram SVG Transformator (Inti Besi &amp; Kumparan)</div>
+                            <svg viewBox="0 0 300 120" width="100%" height="114">
+                                <!-- Inti Besi -->
+                                <rect x="85" y="20" width="130" height="80" rx="6" fill="none" stroke="#94a3b8" stroke-width="14"/>
+                                <!-- Kumparan Primer -->
+                                <path d="M72,34 H98 M72,46 H98 M72,58 H98 M72,70 H98 M72,82 H98" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                                <text x="42" y="62" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="bold">Vp, Np</text>
+                                <!-- Kumparan Sekunder -->
+                                <path d="M202,42 H228 M202,58 H228 M202,74 H228" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                                <text x="260" y="62" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="bold">Vs, Ns</text>
+                                <text x="150" y="116" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Contoh: Trafo Step-Down (Ns &lt; Np)</text>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+                title: "5. Kemagnetan Bumi & Migrasi Hewan",
+                subtitle: "Sudut deklinasi, sudut inklinasi, letak kutub magnet bumi & navigasi satwa bermigrasi",
+                tag: "Bumi & Biologi",
+                html: `
+                    <div class="info-panel-indigo">
+                        <strong>Konsep Penting Kemagnetan Bumi:</strong>
+                        <ul>
+                            <li><strong>Kutub magnet bumi berkebalikan</strong> dengan kutub geografis: Kutub <em>Selatan</em> magnet bumi berada di dekat Kutub <em>Utara</em> geografis (itulah sebabnya jarum utara kompas menunjuk ke utara!).</li>
+                            <li><strong>Sudut Deklinasi:</strong> sudut penyimpangan jarum kompas dari arah utara-selatan geografis.</li>
+                            <li><strong>Sudut Inklinasi:</strong> sudut kemiringan jarum kompas terhadap bidang datar/horizontal bumi.</li>
+                            <li><strong>Hewan yang memanfaatkan medan magnet bumi (magnetoresepsi):</strong> burung merpati, penyu laut, ikan salmon, lobster duri, dan bakteri magnetotaktik.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        function renderAccordion() {
+            document.getElementById('accordion-container').innerHTML = accordionTopics.map((item, idx) => `
+                <div class="acc-item ${idx === 0 ? 'open' : ''}" id="acc-item-${idx}">
+                    <button class="acc-header" onclick="toggleAccItem(${idx})">
+                        <div class="acc-title-wrap">
+                            <span class="acc-svg-box">${item.svgIcon}</span>
+                            <div>
+                                <h3 style="margin-bottom:0.1rem;">${item.title}</h3>
+                                <span style="font-size:0.81rem; color:var(--slate-500);">${item.subtitle}</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.65rem;">
+                            <span class="acc-tag">${item.tag}</span>
+                            <span id="acc-arrow-${idx}" style="font-weight:800; color:var(--indigo-800);">${idx === 0 ? '▲' : '▼'}</span>
+                        </div>
+                    </button>
+                    <div class="acc-body">${item.html}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccItem(idx) {
+            const item = document.getElementById(`acc-item-${idx}`);
+            const arrow = document.getElementById(`acc-arrow-${idx}`);
+            item.classList.toggle('open');
+            arrow.textContent = item.classList.contains('open') ? '▲' : '▼';
+        }
+
+        let allAccOpen = false;
+        function toggleAllAcc() {
+            allAccOpen = !allAccOpen;
+            document.getElementById('btn-toggle-all-acc').textContent = allAccOpen ? 'Tutup Semua Kartu Materi' : 'Buka Semua Kartu Materi';
+            accordionTopics.forEach((_, idx) => {
+                document.getElementById(`acc-item-${idx}`).classList.toggle('open', allAccOpen);
+                document.getElementById(`acc-arrow-${idx}`).textContent = allAccOpen ? '▲' : '▼';
+            });
+        }
+
+        /* =========================================================================
+           3. TAB 2 - SIMULATOR 1: MODE A (KUTUB) & MODE B (TRANSFORMATOR)
+           ========================================================================= */
+        function switchLabMode(mode) {
+            document.getElementById('mode-btn-a').classList.toggle('active', mode === 'A');
+            document.getElementById('mode-btn-b').classList.toggle('active', mode === 'B');
+            document.getElementById('lab-mode-a').style.display = mode === 'A' ? 'grid' : 'none';
+            document.getElementById('lab-mode-b').style.display = mode === 'B' ? 'grid' : 'none';
+        }
+
+        let leftFace = 'U', rightFace = 'S';
+        function setPole(side, pole) {
+            if (side === 'left') {
+                leftFace = pole;
+                document.getElementById('btn-left-u').className = 'pole-btn' + (pole === 'U' ? ' active-n' : '');
+                document.getElementById('btn-left-s').className = 'pole-btn' + (pole === 'S' ? ' active-s' : '');
+            } else {
+                rightFace = pole;
+                document.getElementById('btn-right-u').className = 'pole-btn' + (pole === 'U' ? ' active-n' : '');
+                document.getElementById('btn-right-s').className = 'pole-btn' + (pole === 'S' ? ' active-s' : '');
+            }
+            updatePoleLab();
+        }
+
+        function updatePoleLab() {
+            const dist = Number(document.getElementById('rng-dist').value);
+            document.getElementById('lbl-dist').textContent = `${dist} cm`;
+
+            const attract = leftFace !== rightFace;
+            const box = document.getElementById('pole-status-box');
+            box.className = 'output-box ' + (attract ? 'attract' : 'repel');
+            document.getElementById('pole-status-txt').textContent = attract ? 'Tarik-Menarik' : 'Tolak-Menolak';
+
+            let str = 'Lemah';
+            if (dist <= 3) str = 'Sangat Kuat';
+            else if (dist <= 6) str = 'Sedang';
+            document.getElementById('pole-strength-txt').textContent = `Kekuatan Gaya: ${str} (jarak ${dist} cm)`;
+
+            const gap = 28 + dist * 13;
+            const leftX = 230 - gap / 2 - 110;
+            const rightX = 230 + gap / 2;
+
+            const lOuter = leftFace === 'U' ? 'S' : 'U';
+            const rOuter = rightFace === 'U' ? 'S' : 'U';
+
+            const lOutCol = lOuter === 'U' ? '#dc2626' : '#2563eb';
+            const lInCol = leftFace === 'U' ? '#dc2626' : '#2563eb';
+            const rInCol = rightFace === 'U' ? '#dc2626' : '#2563eb';
+            const rOutCol = rOuter === 'U' ? '#dc2626' : '#2563eb';
+
+            let lines = '';
+            if (attract) {
+                lines = `
+                    <line x1="${leftX + 110}" y1="98" x2="${rightX}" y2="98" stroke="#fde047" stroke-width="2.5"/>
+                    <line x1="${leftX + 110}" y1="112" x2="${rightX}" y2="112" stroke="#fde047" stroke-width="2.5"/>
+                    <line x1="${leftX + 110}" y1="126" x2="${rightX}" y2="126" stroke="#fde047" stroke-width="2.5"/>
+                `;
+            } else {
+                const mid = 230;
+                lines = `
+                    <path d="M${leftX + 110},96 Q${mid - 8},70 ${leftX + 90},45" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                    <path d="M${rightX},96 Q${mid + 8},70 ${rightX + 20},45" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                    <path d="M${leftX + 110},128 Q${mid - 8},154 ${leftX + 90},179" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                    <path d="M${rightX},128 Q${mid + 8},154 ${rightX + 20},179" fill="none" stroke="#fca5a5" stroke-width="2"/>
+                `;
+            }
+
+            document.getElementById('pole-svg').innerHTML = `
+                <text x="230" y="24" text-anchor="middle" fill="${attract ? '#86efac' : '#fca5a5'}" font-size="12" font-weight="bold">${attract ? 'Garis Gaya Menyatu (Tarik-Menarik)' : 'Garis Gaya Saling Menolak (Tolak-Menolak)'}</text>
+                ${lines}
+                <!-- Magnet Kiri -->
+                <rect x="${leftX}" y="90" width="55" height="44" rx="4" fill="${lOutCol}" stroke="#fff" stroke-width="1.5"/>
+                <rect x="${leftX + 55}" y="90" width="55" height="44" rx="4" fill="${lInCol}" stroke="#fff" stroke-width="1.5"/>
+                <text x="${leftX + 27}" y="117" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">${lOuter}</text>
+                <text x="${leftX + 82}" y="117" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">${leftFace}</text>
+                <!-- Magnet Kanan -->
+                <rect x="${rightX}" y="90" width="55" height="44" rx="4" fill="${rInCol}" stroke="#fff" stroke-width="1.5"/>
+                <rect x="${rightX + 55}" y="90" width="55" height="44" rx="4" fill="${rOutCol}" stroke="#fff" stroke-width="1.5"/>
+                <text x="${rightX + 27}" y="117" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">${rightFace}</text>
+                <text x="${rightX + 82}" y="117" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">${rOuter}</text>
+                <text x="230" y="198" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="bold">Jarak = ${dist} cm &bull; Gaya ${str}</text>
+            `;
+        }
+
+        function updateTrafoLab() {
+            const np = Number(document.getElementById('rng-np').value);
+            const ns = Number(document.getElementById('rng-ns').value);
+            const vp = Number(document.getElementById('rng-vp').value);
+            const is = Number(document.getElementById('rng-is').value);
+
+            const vs = (ns / np) * vp;
+            const ip = (ns / np) * is;
+            const p = vs * is;
+
+            let ttype = 'Isolasi (1:1)';
+            if (ns > np) ttype = 'Step-Up (Naik)';
+            else if (ns < np) ttype = 'Step-Down (Turun)';
+
+            document.getElementById('lbl-np').textContent = `${np} lilitan`;
+            document.getElementById('lbl-ns').textContent = `${ns} lilitan`;
+            document.getElementById('lbl-vp').textContent = `${vp} V`;
+            document.getElementById('lbl-is').textContent = `${is.toFixed(1).replace('.', ',')} A`;
+
+            document.getElementById('ro-ttype').textContent = ttype;
+            document.getElementById('ro-vs').textContent = `${vs.toFixed(1).replace('.', ',')} V`;
+            document.getElementById('ro-ip').textContent = `${ip.toFixed(2).replace('.', ',')} A`;
+            document.getElementById('ro-tp').textContent = `${p.toFixed(1).replace('.', ',')} W`;
+
+            const pCount = Math.max(2, Math.round(np / 100));
+            const sCount = Math.max(2, Math.round(ns / 100));
+            let pLines = '', sLines = '';
+            for (let i = 0; i < pCount; i++) {
+                const y = 60 + (i * (110 / Math.max(1, pCount - 1)));
+                pLines += `<line x1="115" y1="${y}" x2="155" y2="${y}" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>`;
+            }
+            for (let i = 0; i < sCount; i++) {
+                const y = 60 + (i * (110 / Math.max(1, sCount - 1)));
+                sLines += `<line x1="305" y1="${y}" x2="345" y2="${y}" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>`;
+            }
+
+            document.getElementById('trafo-svg').innerHTML = `
+                <text x="230" y="24" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="bold">Transformator Ideal &bull; ${ttype}</text>
+                <rect x="135" y="45" width="190" height="140" rx="10" fill="none" stroke="#94a3b8" stroke-width="20"/>
+                ${pLines}
+                ${sLines}
+                <text x="64" y="108" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">PRIMER</text>
+                <text x="64" y="124" text-anchor="middle" fill="#fff" font-size="10">${np} lilitan</text>
+                <text x="64" y="139" text-anchor="middle" fill="#fde047" font-size="10">${vp} V | ${ip.toFixed(2)} A</text>
+
+                <text x="398" y="108" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="bold">SEKUNDER</text>
+                <text x="398" y="124" text-anchor="middle" fill="#fff" font-size="10">${ns} lilitan</text>
+                <text x="398" y="139" text-anchor="middle" fill="#38bdf8" font-size="10">${vs.toFixed(1)} V | ${is.toFixed(1)} A</text>
+                <text x="230" y="228" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="bold">Daya (P = Vs &times; Is = Vp &times; Ip) = ${p.toFixed(1)} W</text>
+            `;
+        }
+
+        /* =========================================================================
+           4. TAB 2 - SIMULATOR 2: TANTANGAN KLASIFIKASI 8 KASUS NYATA
+           ========================================================================= */
+        const clsGameData = [
+            { text: "Aluminium (ditarik sangat lemah oleh magnet).", ans: "Paramagnetik", exp: "Aluminium dan platina termasuk bahan paramagnetik." },
+            { text: "Nikel (bahan pembuat magnet kuat / ditarik sangat kuat).", ans: "Feromagnetik", exp: "Besi, baja, nikel, dan kobalt termasuk bahan feromagnetik." },
+            { text: "Adaptor charger HP yang menurunkan tegangan dari 220 V menjadi 5 V.", ans: "Step-Down", exp: "Tegangan sekunder lebih kecil (Vs < Vp) adalah trafo step-down." },
+            { text: "Kumparan trafo pemancar yang menaikkan tegangan menjadi sangat tinggi.", ans: "Step-Up", exp: "Tegangan sekunder lebih besar (Vs > Vp) adalah trafo step-up." },
+            { text: "Menggosok paku besi secara searah menggunakan magnet batang.", ans: "Membuat Magnet", exp: "Menggosok searah menyearahkan magnet elementer paku." },
+            { text: "Memanaskan magnet batang di atas api hingga membara.", ans: "Menghilangkan", exp: "Pemanasan mengacak kembali susunan magnet elementer." },
+            { text: "Burung merpati bermigrasi memanfaatkan medan magnet bumi.", ans: "Kemagnetan Bumi", exp: "Burung merpati memiliki kemampuan magnetoresepsi." },
+            { text: "Motor listrik berputar karena adanya Gaya Lorentz pada kumparan berarus.", ans: "Gaya Lorentz", exp: "Kawat berarus dalam medan magnet mengalami gaya Lorentz." }
+        ];
+        let clsChoices = new Array(8).fill(null);
+
+        const clsOptionsList = ["Feromagnetik", "Paramagnetik", "Step-Up", "Step-Down", "Membuat Magnet", "Menghilangkan", "Kemagnetan Bumi", "Gaya Lorentz"];
+
+        function renderClsGame() {
+            let right = 0, done = 0;
+            const pairOpts = [
+                ["Feromagnetik", "Paramagnetik"],
+                ["Feromagnetik", "Paramagnetik"],
+                ["Step-Up", "Step-Down"],
+                ["Step-Up", "Step-Down"],
+                ["Membuat Magnet", "Menghilangkan"],
+                ["Membuat Magnet", "Menghilangkan"],
+                ["Kemagnetan Bumi", "Gaya Lorentz"],
+                ["Kemagnetan Bumi", "Gaya Lorentz"]
+            ];
+
+            document.getElementById('cls-game-grid').innerHTML = clsGameData.map((c, i) => {
+                const picked = clsChoices[i];
+                const isDone = picked !== null;
+                const isOk = picked === c.ans;
+                if (isDone) done++;
+                if (isOk) right++;
+                return `
+                    <div class="case-card ${isDone ? (isOk ? 'ok' : 'bad') : ''}">
+                        <strong style="font-size:0.86rem; color:var(--navy-900);">${i + 1}. ${c.text}</strong>
+                        <div class="cls-btn-row">
+                            ${pairOpts[i].map(opt => {
+                                let cls = 'cls-btn';
+                                if (isDone) {
+                                    if (opt === c.ans) cls += ' picked-ok';
+                                    else if (opt === picked) cls += ' picked-bad';
+                                }
+                                return `<button class="${cls}" onclick="pickCls(${i}, '${opt}')" ${isDone ? 'disabled' : ''}>${opt}</button>`;
+                            }).join('')}
+                        </div>
+                        ${isDone ? `<p style="font-size:0.78rem; font-weight:600; color:${isOk ? '#064e3b' : '#991b1b'}; background:rgba(255,255,255,0.85); padding:0.4rem 0.6rem; border-radius:8px;">${isOk ? '✅ Tepat!' : `❌ Kunci: ${c.ans}.`} ${c.exp}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cls-score-lbl').textContent = `${right} / 8 benar`;
+            document.getElementById('cls-done-lbl').textContent = `(Terjawab: ${done} dari 8)`;
+        }
+
+        function pickCls(i, val) { clsChoices[i] = val; renderClsGame(); }
+        function resetClsGame() { clsChoices = new Array(8).fill(null); renderClsGame(); }
+
+        /* =========================================================================
+           5. TAB 3 - 5 CONTOH SOAL & PEMBAHASAN (HOTS)
+           ========================================================================= */
+        const examplesData = [
+            {
+                num: 1,
+                topic: "Gaya Lorentz pada Kawat Berarus",
+                q: "Sebuah kawat lurus sepanjang 50 cm dialiri arus listrik sebesar 4 A. Jika kawat tersebut berada tegak lurus dalam medan magnet homogen sebesar 0,8 T, hitunglah besar Gaya Lorentz yang dialami kawat!",
+                diketahui: "L = 50 cm = 0,5 m, I = 4 A, B = 0,8 T.",
+                ditanya: "Gaya Lorentz (F).",
+                rumus: "F = B × I × L.",
+                langkah: "• F = 0,8 × 4 × 0,5\n• F = 1,6 Newton.",
+                akhir: "1,6 N"
+            },
+            {
+                num: 2,
+                topic: "Transformator Ideal Step-Down",
+                q: "Sebuah transformator ideal memiliki lilitan primer Np = 800 dan lilitan sekunder Ns = 200. Jika dihubungkan pada tegangan primer Vp = 220 V dan mengalir arus sekunder Is = 2 A, tentukan tegangan sekunder (Vs) dan arus primer (Ip)!",
+                diketahui: "Np = 800, Ns = 200, Vp = 220 V, Is = 2 A.",
+                ditanya: "Vs dan Ip.",
+                rumus: "Vp/Vs = Np/Ns  dan  Is/Ip = Np/Ns.",
+                langkah: "• Vs = (Ns / Np) × Vp = (200 / 800) × 220 = ¼ × 220 = 55 V.\n• Ip = (Ns / Np) × Is = (200 / 800) × 2 = ¼ × 2 = 0,5 A.",
+                akhir: "Vs = 55 V dan Ip = 0,5 A"
+            },
+            {
+                num: 3,
+                topic: "Efisiensi Transformator Tidak Ideal",
+                q: "Sebuah transformator memiliki tegangan primer 200 V dengan arus primer 2 A. Pada kumparan sekunder terukur tegangan 50 V dan arus 6 A. Hitunglah efisiensi transformator (η) tersebut!",
+                diketahui: "Vp = 200 V, Ip = 2 A, Vs = 50 V, Is = 6 A.",
+                ditanya: "Efisiensi transformator (η).",
+                rumus: "η = ((Vs × Is) / (Vp × Ip)) × 100%.",
+                langkah: "• Ps = Vs × Is = 50 × 6 = 300 W.\n• Pp = Vp × Ip = 200 × 2 = 400 W.\n• η = (300 / 400) × 100% = 75%.",
+                akhir: "75%"
+            },
+            {
+                num: 4,
+                topic: "Analisis Pembuatan Magnet dengan Cara Menggosok",
+                q: "Sepotong paku besi AB digosok secara searah dari ujung A menuju ujung B menggunakan kutub Utara (U) magnet batang. Tentukan kutub magnet yang terbentuk pada ujung A dan ujung B paku besi!",
+                diketahui: "Paku besi AB digosok searah dari A ke B oleh kutub Utara (U).",
+                ditanya: "Kutub magnet pada ujung A dan ujung B.",
+                rumus: "Ujung yang terakhir disentuh magnet penggosok akan membentuk kutub yang berlawanan dengan kutub penggosok.",
+                langkah: "• Kutub penggosok = Utara (U).\n• Ujung A pertama kali disentuh sehingga membentuk kutub SAMA dengan penggosok = Utara (U).\n• Ujung B terakhir disentuh sehingga membentuk kutub BERLAWANAN = Selatan (S).",
+                akhir: "Ujung A = Kutub Utara (U), Ujung B = Kutub Selatan (S)"
+            },
+            {
+                num: 5,
+                topic: "HOTS: Induksi Elektromagnetik & Kemagnetan Bumi",
+                q: "Jelaskan (a) 3 cara memperbesar arus listrik induksi pada generator/dinamo sepeda, dan (b) mengapa jarum utara kompas selalu menunjuk ke arah utara geografis bumi!",
+                diketahui: "Konsep hukum induksi Faraday dan kemagnetan bumi.",
+                ditanya: "Faktor arus induksi & alasan arah jarum kompas.",
+                rumus: "GGL induksi (Faraday) & sifat kutub tidak senama saling tarik-menarik.",
+                langkah: "• (a) Arus induksi pada dinamo sepeda dapat diperbesar dengan: (1) mempercepat putaran/gerak magnet, (2) memperbanyak jumlah lilitan kumparan, dan (3) menggunakan magnet yang lebih kuat.\n• (b) Kutub Utara jarum kompas tertarik ke arah utara geografis karena di dekat kutub utara geografis bumi terdapat kutub SELATAN magnet bumi.",
+                akhir: "Percepat putaran/lilitan/magnet kuat; Kutub selatan magnet bumi dekat utara geografis"
+            }
+        ];
+
+        function renderExamples() {
+            document.getElementById('examples-container').innerHTML = examplesData.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-head">
+                        <span class="ex-num">Contoh Soal HOTS #${ex.num}</span>
+                        <span class="ex-topic">${ex.topic}</span>
+                    </div>
+                    <p class="ex-q-text">${ex.q}</p>
+                    <button class="btn-sol" id="btn-sol-${idx}" onclick="toggleExample(${idx})">👁️ Tampilkan Pembahasan</button>
+                    <div class="ex-sol-box" id="sol-box-${idx}">
+                        <div class="sol-step"><span class="sol-lbl">Diketahui:</span> ${ex.diketahui}</div>
+                        <div class="sol-step"><span class="sol-lbl">Ditanya:</span> ${ex.ditanya}</div>
+                        <div class="sol-step"><span class="sol-lbl">Konsep / Rumus:</span> ${ex.rumus}</div>
+                        <div class="sol-step"><span class="sol-lbl">Langkah Penyelesaian:</span>\n${ex.langkah}</div>
+                        <div class="sol-step"><span class="sol-lbl">Kesimpulan Jawaban:</span><br><span class="final-ans-pill">${ex.akhir}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleExample(idx) {
+            const box = document.getElementById(`sol-box-${idx}`);
+            const btn = document.getElementById(`btn-sol-${idx}`);
+            box.classList.toggle('open');
+            btn.textContent = box.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+        }
+
+        let allExOpen = false;
+        function toggleAllExamples() {
+            allExOpen = !allExOpen;
+            document.getElementById('btn-toggle-all-ex').textContent = allExOpen ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesData.forEach((_, idx) => {
+                document.getElementById(`sol-box-${idx}`).classList.toggle('open', allExOpen);
+                document.getElementById(`btn-sol-${idx}`).textContent = allExOpen ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+            });
+        }
+
+        /* =========================================================================
+           6. TAB 4 - LATIHAN SOAL EVALUASI (15 BUTIR PILIHAN GANDA)
+           ========================================================================= */
+        const originalQuizData = [
+            { id: 1, q: "Sebuah magnet batang memiliki kutub Utara (U) dan Selatan (S). Jika magnet tersebut dipotong menjadi 2 bagian sama besar, maka...", opts: ["Bagian kiri hanya memiliki kutub U saja", "Bagian kanan hanya memiliki kutub S saja", "Setiap potongan tetap memiliki kutub U dan S", "Sifat magnetnya langsung hilang"], ans: 2, exp: "Magnet selalu bersifat dipol; potongan sekecil apa pun tetap memiliki dua kutub (U dan S)." },
+            { id: 2, q: "Kelompok benda yang termasuk bahan feromagnetik adalah...", opts: ["Aluminium, emas, seng", "Besi, baja, nikel, kobalt", "Tembaga, bismut, platina", "Kayu, kaca, plastik"], ans: 1, exp: "Besi, baja, nikel, dan kobalt ditarik sangat kuat oleh magnet (feromagnetik)." },
+            { id: 3, q: "Benda yang ditolak sangat lemah oleh magnet (misalnya tembaga, emas, dan bismut) disebut...", opts: ["Feromagnetik", "Paramagnetik", "Diamagnetik", "Elektromagnetik"], ans: 2, exp: "Diamagnetik adalah bahan yang ditolak sangat lemah oleh magnet." },
+            {
+                id: 4,
+                q: "Perhatikan gambar pembuatan magnet dengan cara menggosok berikut! Paku besi AB digosok searah dari A ke B oleh kutub Utara (U) magnet batang. Kutub yang terbentuk pada ujung A dan B adalah...",
+                svg: `<svg viewBox="0 0 260 95" width="240" height="86">
+                        <rect x="40" y="62" width="180" height="16" rx="3" fill="#94a3b8"/>
+                        <text x="30" y="75" fill="#fde68a" font-size="11" font-weight="bold">A</text>
+                        <text x="228" y="75" fill="#fde68a" font-size="11" font-weight="bold">B</text>
+                        <rect x="112" y="20" width="36" height="34" fill="#dc2626"/><text x="130" y="42" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">U</text>
+                        <path d="M80,14 Q130,2 180,14" fill="none" stroke="#fde047" stroke-width="2"/>
+                        <polygon points="184,15 174,10 176,19" fill="#fde047"/>
+                      </svg>`,
+                opts: ["A = Selatan, B = Utara", "A = Utara, B = Selatan", "A = Utara, B = Utara", "A = Selatan, B = Selatan"],
+                ans: 1,
+                exp: "Ujung A pertama disentuh (sama = U), ujung B terakhir disentuh (berlawanan = S)."
+            },
+            { id: 5, q: "Tiga cara yang tepat untuk menghilangkan sifat magnet suatu logam adalah...", opts: ["Didinginkan, dicat, direndam air", "Dipanaskan, dipukul/dibanting, dialiri arus AC", "Digosok searah, induksi, dialiri arus DC", "Disimpan dekat besi lunak"], ans: 1, exp: "Pemanasan, pukulan keras, dan arus bolak-balik (AC) mengacak magnet elementer." },
+            { id: 6, q: "Berikut ini yang BUKAN faktor untuk memperkuat medan magnet pada elektromagnet adalah...", opts: ["Memperbesar kuat arus listrik", "Memperbanyak jumlah lilitan kawat", "Menyisipkan inti besi lunak", "Mengganti inti besi dengan kayu"], ans: 3, exp: "Kayu bersifat non-magnetik sehingga tidak memperkuat medan magnet." },
+            { id: 7, q: "Kawat berarus listrik sepanjang 2 meter berada tegak lurus dalam medan magnet 0,5 Tesla. Jika kuat arus 3 Ampere, besar Gaya Lorentznya adalah...", opts: ["1,5 N", "3 N", "6 N", "12 N"], ans: 1, exp: "F = B × I × L = 0,5 × 3 × 2 = 3 N." },
+            { id: 8, q: "Dalam Kaidah Tangan Kanan untuk menentukan arah Gaya Lorentz, ibu jari menunjukkan arah...", opts: ["Medan magnet (B)", "Gaya Lorentz (F)", "Kuat arus listrik (I)", "Kutub selatan"], ans: 2, exp: "Ibu jari = arus (I), 4 jari = medan magnet (B), telapak tangan = Gaya Lorentz (F)." },
+            { id: 9, q: "Berikut ini yang memperbesar GGL induksi pada kumparan menurut Hukum Faraday adalah...", opts: ["Memperlambat gerak magnet", "Mengurangi jumlah lilitan", "Mempercepat gerak magnet keluar-masuk kumparan", "Menggunakan magnet yang sangat lemah"], ans: 2, exp: "Semakin cepat perubahan fluks magnet (gerak magnet), semakin besar GGL induksi." },
+            {
+                id: 10,
+                q: "Perhatikan gambar transformator berikut! Jika Np = 100 lilitan, Ns = 500 lilitan, dan Vp = 20 V, maka jenis trafo dan tegangan sekundernya adalah...",
+                svg: `<svg viewBox="0 0 260 95" width="240" height="86">
+                        <rect x="75" y="18" width="110" height="60" rx="6" fill="none" stroke="#94a3b8" stroke-width="10"/>
+                        <line x1="65" y1="38" x2="85" y2="38" stroke="#f59e0b" stroke-width="3.5"/>
+                        <line x1="65" y1="54" x2="85" y2="54" stroke="#f59e0b" stroke-width="3.5"/>
+                        <line x1="175" y1="26" x2="195" y2="26" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="175" y1="36" x2="195" y2="36" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="175" y1="46" x2="195" y2="46" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="175" y1="56" x2="195" y2="56" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="175" y1="66" x2="195" y2="66" stroke="#38bdf8" stroke-width="3"/>
+                        <text x="35" y="50" fill="#fde68a" font-size="9.5" font-weight="bold">Np=100</text>
+                        <text x="228" y="50" fill="#93c5fd" font-size="9.5" font-weight="bold">Ns=500</text>
+                      </svg>`,
+                opts: ["Step-Down, Vs = 4 V", "Step-Up, Vs = 100 V", "Step-Up, Vs = 500 V", "Isolasi, Vs = 20 V"],
+                ans: 1,
+                exp: "Karena Ns > Np, trafo adalah Step-Up. Vs = (500/100) × 20 = 100 V."
+            },
+            { id: 11, q: "Transformator ideal step-down mengubah tegangan 220 V menjadi 11 V. Jika arus sekunder 4 A, maka arus primernya adalah...", opts: ["0,2 A", "2 A", "20 A", "80 A"], ans: 0, exp: "Vp·Ip = Vs·Is → 220·Ip = 11×4 = 44 → Ip = 44/220 = 0,2 A." },
+            { id: 12, q: "Sebuah trafo memiliki daya masukan (primer) 500 W dan daya keluaran (sekunder) 400 W. Efisiensi trafo tersebut adalah...", opts: ["20%", "75%", "80%", "125%"], ans: 2, exp: "η = (Ps / Pp) × 100% = (400 / 500) × 100% = 80%." },
+            { id: 13, q: "Sudut penyimpangan jarum kompas dari arah utara-selatan geografis bumi disebut sudut...", opts: ["Inklinasi", "Deklinasi", "Elevasi", "Refleksi"], ans: 1, exp: "Deklinasi = penyimpangan horizontal dari utara-selatan geografis." },
+            { id: 14, q: "Sudut kemiringan jarum kompas terhadap bidang datar/horizontal bumi disebut sudut...", opts: ["Inklinasi", "Deklinasi", "Bias", "Pantul"], ans: 0, exp: "Inklinasi = kemiringan jarum kompas terhadap bidang datar." },
+            { id: 15, q: "Berikut ini hewan yang memanfaatkan medan magnet bumi untuk navigasi saat bermigrasi adalah...", opts: ["Kucing, anjing, kelinci", "Burung merpati, penyu laut, ikan salmon", "Semut, belalang, jangkrik", "Katak, bunglon, cicak"], ans: 1, exp: "Burung merpati, penyu laut, ikan salmon, lobster duri, dan bakteri magnetotaktik memanfaatkan medan magnet bumi." }
+        ];
+
+        let quizData = JSON.parse(JSON.stringify(originalQuizData));
+        let userChoices = new Array(15).fill(null);
+        let quizGraded = false;
+
+        function shuffleQuiz() {
+            const cloned = JSON.parse(JSON.stringify(originalQuizData));
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            resetQuiz(true);
+        }
+
+        function renderJumpBar() {
+            const dots = quizData.map((q, idx) => {
+                let cls = 'q-dot';
+                if (!quizGraded) { if (userChoices[idx] !== null) cls += ' answered'; }
+                else { cls += userChoices[idx] === q.ans ? ' ok' : ' bad'; }
+                return `<button class="${cls}" onclick="jumpToQ(${idx})">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('q-jump-bar').innerHTML = `
+                <div class="q-dots-wrap"><span style="font-size:0.78rem; font-weight:700; color:#475569; margin-right:0.25rem;">Nomor:</span>${dots}</div>
+                <button class="btn-shuffle" onclick="shuffleQuiz()">🔀 Acak Urutan Soal</button>
+            `;
+        }
+
+        function jumpToQ(idx) {
+            const el = document.getElementById(`quiz-item-${idx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderQuiz() {
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quiz-list-container').innerHTML = quizData.map((item, qIdx) => {
+                const chosen = userChoices[qIdx];
+                return `
+                    <div class="quiz-card" id="quiz-item-${qIdx}">
+                        <div class="quiz-top">
+                            <div class="quiz-num-label"><span>${qIdx + 1}</span> Soal Nomor ${qIdx + 1}</div>
+                            ${chosen !== null && !quizGraded ? '<span style="font-size:0.74rem; font-weight:700; color:#059669;">✓ Terpilih</span>' : ''}
+                        </div>
+                        <p class="quiz-q">${item.q}</p>
+                        ${item.svg ? `<div class="quiz-svg-wrap">${item.svg}</div>` : ''}
+                        <div class="opts-col">
+                            ${item.opts.map((optStr, oIdx) => {
+                                let cls = 'opt-btn', badge = '';
+                                if (!quizGraded) { if (chosen === oIdx) cls += ' selected'; }
+                                else {
+                                    if (oIdx === item.ans) { cls += ' correct'; badge = '✅ Kunci'; }
+                                    else if (chosen === oIdx) { cls += ' wrong'; badge = '❌ Salah'; }
+                                }
+                                return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''}>
+                                    <span class="opt-left"><span class="opt-letter">${letters[oIdx]}</span><span>${optStr}</span></span>
+                                    ${badge ? `<span style="font-size:0.78rem; font-weight:800;">${badge}</span>` : ''}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        ${quizGraded ? `<div class="quiz-exp ${chosen === item.ans ? 'is-ok' : ''}">
+                            <strong>${chosen === item.ans ? '🎉 Benar!' : (chosen === null ? `⚠️ Kosong • Kunci: ${letters[item.ans]}` : `💡 Kunci: ${letters[item.ans]} • Pembahasan:`)}</strong> ${item.exp}
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('quiz-progress-lbl').textContent = `${userChoices.filter(x => x !== null).length} / 15`;
+            renderJumpBar();
+        }
+
+        function pickOption(qIdx, oIdx) { if (!quizGraded) { userChoices[qIdx] = oIdx; renderQuiz(); } }
+
+        function gradeQuiz() {
+            quizGraded = true;
+            let right = 0, blank = 0;
+            quizData.forEach((item, idx) => {
+                if (userChoices[idx] === null) blank++;
+                else if (userChoices[idx] === item.ans) right++;
+            });
+            const wrong = 15 - right - blank;
+            const score = Math.round((right / 15) * 100);
+            const nama = document.getElementById('siswa-nama').value.trim() || 'Siswa Kelas IX';
+            const kelas = document.getElementById('siswa-kelas').value || '-';
+            const absen = document.getElementById('siswa-absen').value.trim() || '-';
+            let pred = '🧭 Predikat: Perlu Bimbingan';
+            if (score >= 85) pred = '🏆 Predikat: Sangat Baik';
+            else if (score >= 70) pred = '🌟 Predikat: Baik';
+            else if (score >= 55) pred = '📘 Predikat: Cukup';
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-predikat').textContent = pred;
+            document.getElementById('result-student').textContent = `Nama: ${nama} | Kelas: ${kelas} | No. Absen: ${absen}`;
+            document.getElementById('result-stats').textContent = `✅ Benar: ${right}  •  ❌ Salah: ${wrong}  •  ⚠️ Kosong: ${blank}`;
+            document.getElementById('result-banner').classList.add('show');
+            document.getElementById('btn-submit-eval').disabled = true;
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz(keepShuffled) {
+            if (!keepShuffled) quizData = JSON.parse(JSON.stringify(originalQuizData));
+            userChoices = new Array(15).fill(null);
+            quizGraded = false;
+            document.getElementById('result-banner').classList.remove('show');
+            document.getElementById('btn-submit-eval').disabled = false;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccordion();
+            updatePoleLab();
+            updateTrafoLab();
+            renderClsGame();
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
